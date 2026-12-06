@@ -80,8 +80,7 @@ journalctl -u uskey-signer | grep SIGN
 3. **withUskeyLock 并发锁**在 magpie 打包环境报 not a function，勿用。
 4. **18617 端口**常被 agentrouter_forward_proxy 占，签名器用 18618。
 5. **插件升级会覆盖补丁**，重跑 `marvis_patch.py` 即可（补丁器幂等）。
-6. 本机 Beacon db 挖 qimei36：客户端卸载后 Prefetch/MuiCache/`.marvis`
-   junction/beacon db 明文 JSON 都可能残留。
+6. **qimei36 来源**：本机 Beacon 数据库 `bc_*.db` 里的明文 JSON。
 
 ## 免责
 
