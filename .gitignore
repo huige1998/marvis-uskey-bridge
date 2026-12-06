@@ -1,0 +1,14 @@
+# 真实凭据与设备信息，绝不入库
+*.json
+.env
+*_acct*.json
+plugin-auth*.json
+
+# 补丁目标（含站点常量，只发补丁器不发产物）
+marvis_host.mjs
+*.bak-uskey*
+
+# 系统杂物
+__pycache__/
+*.pyc
+.DS_Store
