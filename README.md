@@ -74,16 +74,13 @@ journalctl -u uskey-signer | grep SIGN
 
 ## 已知坑（都是踩过的，别再踩）
 
-1. **测错对象**：`magpie provider test marvis` 是另一个插件
-   （@jixing475/magpie-marvis，随机 uskey 死路）；本补丁对应渠道是
-   **hub-marvis**。报错文案会骗人，先对渠道名。
-2. **model 必须动态签名**：body 里的 model 要进 bus_info 一起签，
+1. **model 必须动态签名**：body 里的 model 要进 bus_info 一起签，
    硬编码 deepseek 然后发 hy3 必 4100404。
-3. **钱包签名**：nonce 必须 4 位数字、Content-Type 带 charset，否则 403。
-4. **withUskeyLock 并发锁**在 magpie 打包环境报 not a function，勿用。
-5. **18617 端口**常被 agentrouter_forward_proxy 占，签名器用 18618。
-6. **插件升级会覆盖补丁**，重跑 `marvis_patch.py` 即可（补丁器幂等）。
-7. 本机 Beaocn db 挖 qimei36：客户端卸载后 Prefetch/MuiCache/`.marvis`
+2. **钱包签名**：nonce 必须 4 位数字、Content-Type 带 charset，否则 403。
+3. **withUskeyLock 并发锁**在 magpie 打包环境报 not a function，勿用。
+4. **18617 端口**常被 agentrouter_forward_proxy 占，签名器用 18618。
+5. **插件升级会覆盖补丁**，重跑 `marvis_patch.py` 即可（补丁器幂等）。
+6. 本机 Beacon db 挖 qimei36：客户端卸载后 Prefetch/MuiCache/`.marvis`
    junction/beacon db 明文 JSON 都可能残留。
 
 ## 免责
